@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Movie Details</title>
+</head>
+
+<body class="font-[Inter] bg-black/90">
+
+    <header>
+        <nav class="flex items-center max-w-6xl mx-auto rounded-b-xl justify-center px-6 py-4 bg-violet-700/50">
+            <p class="font-[Bricolage_Grotesque] text-xl text-white font-extrabold">MovieDatabase</p>
+        </nav>
+    </header>
+
+    <main>
+        <div id="successMsgSection"
+            class="flex justify-between items-center max-w-xl m-auto px-4 py-5 mt-2 bg-green-500/20 rounded-2xl border border-green-400"
+            style="display: none;">
+            <p id="successMessage" class="text-normal text-white"></p>
+            <button id="closeMsgBtn"
+                class="hover:bg-green-500/10 hover:cursor-pointer font-extrabold size-8 rounded-full text-red-500">X</button>
+        </div>
+
+        <div>
+            <div class=" flex items-center justify-between max-w-6xl px-5 mt-10 mx-auto">
+                <h1 class="font-[Bricolage_Grotesque] text-5xl text-white font-bold">The Godfather</h1>
+                <div class="flex gap-5 items-center">
+                    <button id="openAddForm" class="bg-violet-700 px-4 py-3 text-white font-semibold rounded-xl hover:bg-violet-800
+                hover:cursor-pointer">Edit
+                        movie details</button>
+                    <button id="openAddForm" class="bg-red-600 px-4 py-3 text-white font-semibold rounded-xl hover:bg-red-700
+                hover:cursor-pointer">Delete
+                        movie</button>
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="flex gap-10 max-w-6xl mx-auto px-5 py-10">
+                    <img src="../../uploads/the-godfather.jpeg" alt="" class="max-w-90">
+                    <div class="text-white">
+                        <div class="w-full h-1 bg-violet-500 rounded-2xl"></div>
+                        <p class="mt-2 text-3xl">The aging patriarch of an organized crime dynasty transfers control of
+                            his
+                            clandestine empire
+                            to his reluctant son.</p>
+                        <div class="w-full h-[1px] bg-violet-500 rounded-2xl mt-8"></div>
+                        <div class="flex flex-col gap-5 py-5">
+                            <p class="text-xl font-bold">Director: <span class="font-normal text-white/60">Francis Ford
+                                    Coppola</span></p>
+                            <p class="text-xl font-bold">Actors: <span class="font-normal text-white/60">
+                                    Marlon Brando, Al Pacino, James Caan</span></p>
+                            <p class="text-xl font-bold">Genre: <span class="font-normal text-white/60">Crime</span></p>
+                            <p class="text-xl font-bold">Year: <span class="font-normal text-white/60">1972</span></p>
+                            <p class="text-xl font-bold flex gap-2"><img src="../assets/star.svg" alt=""> <span
+                                    class="font-normal text-white/60">9.2</span></p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <dialog id="add-dialog" class="m-auto backdrop:bg-[#1C1B2E]/60 rounded-br-4xl rounded-tl-4xl scrollbar-none">
+
+            <div class="max-w-5xl bg-violet-500/20">
+                <button id="closeAdd" class="bg-violet-600/50 hover:bg-violet-600/70 hover:cursor-pointer 
+                            transition-all delay-75 duration-100 ease-in
+                             px-4 py-2 text-white text-lg rounded-br-4xl">Go back</button>
+                <form method="POST" action="/movies" enctype="multipart/form-data" id="addForm"
+                    class="flex flex-col gap-10 py-8">
+                    <h2 class="mx-auto text-5xl font-[Bricolage_Grotesque] font-bold">Add movie details</h2>
+                    <div class="flex flex-col gap-5 w-4xl px-6 py-4">
+                        <input type="text" id="name" placeholder="Enter Movie name"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="director" placeholder="Enter director name"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="hero" placeholder="Enter hero name"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="heroine" placeholder="Enter heroine name"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="genre" placeholder="Enter genre"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="year" placeholder="Enter released year"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="number" id="rating" placeholder="Enter rating"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <textarea id="description" placeholder="Enter movie description..."
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30" rows="5"></textarea>
+                        <div class="flex flex-col">
+                            <label for="poster" class="text-xl font-bold">Add Movie poster</label>
+                            <input type="file" id="poster" placeholder="Add poster"
+                                class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        </div>
+                        <button type="submit" class="bg-violet-600/50 hover:bg-violet-600/70 hover:cursor-pointer 
+                            transition-all delay-75 duration-100 ease-in
+                             px-4 py-2 text-white text-lg rounded-xl">Submit
+                            details</button>
+                    </div>
+
+                </form>
+            </div>
+        </dialog>
+
+    </main>
+
+
+    <script src="../javascript/movieDetails.js"></script>
+</body>
+
+</html>

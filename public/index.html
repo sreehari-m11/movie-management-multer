@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Movies</title>
+</head>
+
+<body class="font-[Inter] bg-black/90">
+
+    <header>
+        <nav class="flex items-center max-w-6xl mx-auto rounded-b-xl justify-center px-6 py-4 bg-violet-700/50">
+            <p class="font-[Bricolage_Grotesque] text-xl text-white font-extrabold">MovieDatabase</p>
+        </nav>
+    </header>
+
+    <main>
+        <div id="successMsgSection"
+            class="flex justify-between items-center max-w-xl m-auto px-4 py-5 mt-2 bg-green-500/20 rounded-2xl border border-green-400"
+            style="display: none;">
+            <p id="successMessage" class="text-normal text-white"></p>
+            <button id="closeMsgBtn"
+                class="hover:bg-green-500/10 hover:cursor-pointer font-extrabold size-8 rounded-full text-red-500">X</button>
+        </div>
+
+        <div class=" flex justify-between max-w-6xl px-5 mt-10 mx-auto">
+            <h1 class="font-[Bricolage_Grotesque] text-5xl text-white font-bold">Browse movies</h1>
+            <button id="openAddForm"
+                class="bg-violet-700 px-4 py-1 text-white font-semibold rounded-xl hover:bg-violet-800 hover:cursor-pointer">Add
+                Movie</button>
+        </div>
+
+        <dialog id="add-dialog" class="m-auto backdrop:bg-[#1C1B2E]/60 rounded-br-4xl rounded-tl-4xl scrollbar-none">
+
+            <div class="max-w-5xl bg-violet-500/20">
+                <button id="closeAdd" class="bg-violet-600/50 hover:bg-violet-600/70 hover:cursor-pointer 
+                            transition-all delay-75 duration-100 ease-in
+                             px-4 py-2 text-white text-lg rounded-br-4xl">Go back</button>
+                <form method="POST" action="/movies" enctype="multipart/form-data" id="addForm"
+                    class="flex flex-col gap-10 py-8">
+                    <h2 class="mx-auto text-5xl font-[Bricolage_Grotesque] font-bold">Add movie details</h2>
+                    <div class="flex flex-col gap-5 w-4xl px-6 py-4">
+                        <input type="text" id="name" placeholder="Enter Movie name"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="director" placeholder="Enter director name"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="hero" placeholder="Enter hero name"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="heroine" placeholder="Enter heroine name"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="genre" placeholder="Enter genre"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="text" id="year" placeholder="Enter released year"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <input type="number" id="rating" placeholder="Enter rating"
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        <textarea id="description" placeholder="Enter movie description..."
+                            class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30" rows="5"></textarea>
+                        <div class="flex flex-col">
+                            <label for="poster" class="text-xl font-bold">Add Movie poster</label>
+                            <input type="file" id="poster" placeholder="Add poster"
+                                class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
+                        </div>
+                        <button type="submit" class="bg-violet-600/50 hover:bg-violet-600/70 hover:cursor-pointer 
+                            transition-all delay-75 duration-100 ease-in
+                             px-4 py-2 text-white text-lg rounded-xl">Submit
+                            details</button>
+                    </div>
+
+                </form>
+            </div>
+        </dialog>
+
+        <div class="flex flex-wrap max-w-7xl rounded-t-xl mt-10 px-4 py-6 mx-auto justify-center">
+            <div id="moviesContainer" class="flex flex-wrap max-w-6xl gap-8">
+                <h1 class="text-4xl font-bold font-[Bricolage_Grotesque] text-white" id="noMovies"
+                    style="display: none;">No movies availabe
+                </h1>
+
+                <!-- klbvabpcaknc;-->
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
