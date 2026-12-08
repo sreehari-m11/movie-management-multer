@@ -11,8 +11,6 @@ openAddForm.addEventListener('click', () => {
 })
 closeAdd.addEventListener('click', () => {
     addDialog.close();
-    successMsgSection.style.display = 'flex';
-    successMsg.innerText = "Form closed!"
 })
 document.getElementById('closeMsgBtn').addEventListener('click', () => {
     successMsgSection.style.display = 'none';
@@ -50,6 +48,9 @@ addForm.addEventListener('submit', async (e) => {
             body: formData
         })
         const data = await response.json()
+        if (!response.ok) {
+            throw new Error(data.message);
+        }
         addForm.reset();
         addDialog.close();
         window.location.href = './index.html';

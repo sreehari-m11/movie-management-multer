@@ -3,12 +3,21 @@ import Movie from "../models/Movie.js";
 
 const addMovie = async (req, res) => {
     const { name, director, hero, heroine, genre, year, rating, description } = req.body;
+
+    if (!req.file) {
+        return res.status(400).json({
+            message: "Movie poster is required"
+        })
+    }
     const poster = '/uploads/' + req.file.filename;
+
     if (!name || !director || !hero || !heroine || !genre || !year || !rating || !description) {
         return res.status(400).json({
             message: "All fields must be filled"
         })
     }
+
+
     const movie = {
         name,
         director,
@@ -97,7 +106,7 @@ const editMovie = async (req, res) => {
                 message: "Movie not found"
             })
         }
-        let editedMovie
+        let editedMovie;
         if (req.file) {
             editedMovie = await Movie.findByIdAndUpdate(id, { name, director, hero, heroine, genre, year, rating, description, poster }, { new: true, runValidators: true });
         } else {

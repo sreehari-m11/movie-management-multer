@@ -7,7 +7,7 @@ const router = express.Router();
 router.get('/', getMovies);
 router.post('/', upload.single('poster'), addMovie);
 router.get('/:id', getMovieById);
-router.put('/:id', editMovie);
+router.put('/:id', upload.single('poster'), editMovie);
 router.delete('/:id', deleteMovie);
 
 export default router;

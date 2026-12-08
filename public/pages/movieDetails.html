@@ -15,7 +15,7 @@
 
     <header>
         <nav class="flex items-center max-w-6xl mx-auto rounded-b-xl justify-center px-6 py-4 bg-violet-700/50">
-            <p class="font-[Bricolage_Grotesque] text-xl text-white font-extrabold">MovieDatabase</p>
+            <a href="/" class="font-[Bricolage_Grotesque] text-xl text-white font-extrabold">MovieDatabase</a>
         </nav>
     </header>
 
@@ -30,12 +30,12 @@
 
         <div>
             <div class=" flex items-center justify-between max-w-6xl px-5 mt-10 mx-auto">
-                <h1 class="font-[Bricolage_Grotesque] text-5xl text-white font-bold">The Godfather</h1>
+                <h1 id="movieTitle" class="font-[Bricolage_Grotesque] text-5xl text-white font-bold">The Godfather</h1>
                 <div class="flex gap-5 items-center">
-                    <button id="openAddForm" class="bg-violet-700 px-4 py-3 text-white font-semibold rounded-xl hover:bg-violet-800
+                    <button id="openEditForm" class="px-4 py-3 text-violet-700 font-semibold rounded-xl hover:bg-violet-700/20
                 hover:cursor-pointer">Edit
                         movie details</button>
-                    <button id="openAddForm" class="bg-red-600 px-4 py-3 text-white font-semibold rounded-xl hover:bg-red-700
+                    <button id="deleteBtn" class="px-4 py-3 text-red-600 font-semibold rounded-xl hover:bg-red-700/20
                 hover:cursor-pointer">Delete
                         movie</button>
                 </div>
@@ -45,60 +45,76 @@
             <div>
 
                 <div class="flex gap-10 max-w-6xl mx-auto px-5 py-10">
-                    <img src="../../uploads/the-godfather.jpeg" alt="" class="max-w-90">
+                    <img src="" id="moviePoster" alt="movie-poster" class="max-w-90">
                     <div class="text-white">
                         <div class="w-full h-1 bg-violet-500 rounded-2xl"></div>
-                        <p class="mt-2 text-3xl">The aging patriarch of an organized crime dynasty transfers control of
-                            his
-                            clandestine empire
-                            to his reluctant son.</p>
+                        <p class="mt-2 text-3xl" id="movieDescription"></p>
                         <div class="w-full h-[1px] bg-violet-500 rounded-2xl mt-8"></div>
                         <div class="flex flex-col gap-5 py-5">
-                            <p class="text-xl font-bold">Director: <span class="font-normal text-white/60">Francis Ford
-                                    Coppola</span></p>
-                            <p class="text-xl font-bold">Actors: <span class="font-normal text-white/60">
-                                    Marlon Brando, Al Pacino, James Caan</span></p>
-                            <p class="text-xl font-bold">Genre: <span class="font-normal text-white/60">Crime</span></p>
-                            <p class="text-xl font-bold">Year: <span class="font-normal text-white/60">1972</span></p>
+                            <p class="text-xl font-bold">Director: <span class="font-normal text-white/60"
+                                    id="directorName"></span></p>
+                            <p class="text-xl font-bold">Actors: <span class="font-normal text-white/60"
+                                    id="actorsNames"></span></p>
+                            <p class="text-xl font-bold">Genre: <span id="genreName"
+                                    class="font-normal text-white/60"></span></p>
+                            <p class="text-xl font-bold">Year: <span id="releaseYear"
+                                    class="font-normal text-white/60"></span></p>
                             <p class="text-xl font-bold flex gap-2"><img src="../assets/star.svg" alt=""> <span
-                                    class="font-normal text-white/60">9.2</span></p>
+                                    class="font-normal text-white/60" id="ratingNum"></span></p>
                         </div>
-
+                        <a id="imdb" href="" target="_blank"
+                            class="flex gap-2 max-w-60 items-center justify-center px-4 py-2 rounded-xl text-yellow-400 hover:bg-yellow-400/10"><img
+                                src="../assets/imdb.svg" alt="imdb-logo" class="max-w-10">Search on
+                            IMDb
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
 
+        <dialog id="deleteConfirm"
+            class="m-auto backdrop:bg-[#1C1B2E]/60 rounded-br-3xl rounded-tl-3xl p-5 scrollbar-none">
+            <div class="flex flex-col gap-4 w-3xl max-w-5xl bg-violet-500-20">
+                <p class="text-xl font-bold">Do you want to delete this movie?</p>
+                <div class="flex flex-row-reverse gap-2">
+                    <button id="confirmBtn" class="bg-red-700/20 px-4 py-3 text-red-600 font-semibold rounded-xl hover:bg-red-700 hover:text-white
+                                hover:cursor-pointer transition-all delay-75 ease-in duration-80">Yes, delete</button>
+                    <button id="cancelBtn" class="px-4 py-3 text-violet-700 font-semibold rounded-xl hover:bg-violet-700/20
+                                hover:cursor-pointer transition-all delay-75 ease-in duration-80">No, I changed my
+                        mind</button>
+                </div>
+            </div>
+        </dialog>
 
-        <dialog id="add-dialog" class="m-auto backdrop:bg-[#1C1B2E]/60 rounded-br-4xl rounded-tl-4xl scrollbar-none">
+
+        <dialog id="edit-dialog" class="m-auto backdrop:bg-[#1C1B2E]/60 rounded-br-4xl rounded-tl-4xl scrollbar-none">
 
             <div class="max-w-5xl bg-violet-500/20">
-                <button id="closeAdd" class="bg-violet-600/50 hover:bg-violet-600/70 hover:cursor-pointer 
+                <button id="closeEdit" class="bg-violet-600/50 hover:bg-violet-600/70 hover:cursor-pointer 
                             transition-all delay-75 duration-100 ease-in
                              px-4 py-2 text-white text-lg rounded-br-4xl">Go back</button>
-                <form method="POST" action="/movies" enctype="multipart/form-data" id="addForm"
-                    class="flex flex-col gap-10 py-8">
-                    <h2 class="mx-auto text-5xl font-[Bricolage_Grotesque] font-bold">Add movie details</h2>
+                <form method="PUT" enctype="multipart/form-data" id="editForm" class="flex flex-col gap-10 py-8">
+                    <h2 class="mx-auto text-5xl font-[Bricolage_Grotesque] font-bold">Edit movie details</h2>
                     <div class="flex flex-col gap-5 w-4xl px-6 py-4">
-                        <input type="text" id="name" placeholder="Enter Movie name"
+                        <input type="text" id="name" name="name" placeholder="Enter Movie name"
                             class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
-                        <input type="text" id="director" placeholder="Enter director name"
+                        <input type="text" id="director" name="director" placeholder="Enter director name"
                             class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
-                        <input type="text" id="hero" placeholder="Enter hero name"
+                        <input type="text" id="hero" name="hero" placeholder="Enter hero name"
                             class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
-                        <input type="text" id="heroine" placeholder="Enter heroine name"
+                        <input type="text" id="heroine" name="heroine" placeholder="Enter heroine name"
                             class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
-                        <input type="text" id="genre" placeholder="Enter genre"
+                        <input type="text" id="genre" name="genre" placeholder="Enter genre"
                             class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
-                        <input type="text" id="year" placeholder="Enter released year"
+                        <input type="text" id="year" name="year" placeholder="Enter released year"
                             class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
-                        <input type="number" id="rating" placeholder="Enter rating"
+                        <input type="number" id="rating" name="rating" placeholder="Enter rating"
                             class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
-                        <textarea id="description" placeholder="Enter movie description..."
+                        <textarea id="description" name="description" placeholder="Enter movie description..."
                             class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30" rows="5"></textarea>
                         <div class="flex flex-col">
-                            <label for="poster" class="text-xl font-bold">Add Movie poster</label>
-                            <input type="file" id="poster" placeholder="Add poster"
+                            <label for="poster" class="text-xl font-bold">Change Movie poster</label>
+                            <input type="file" id="poster" name="poster" placeholder="Add poster"
                                 class="px-4 py-2 border max-w-4xl rounded-xl bg-violet-300/30">
                         </div>
                         <button type="submit" class="bg-violet-600/50 hover:bg-violet-600/70 hover:cursor-pointer 
